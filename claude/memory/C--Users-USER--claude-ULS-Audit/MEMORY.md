@@ -1,0 +1,4 @@
+- [ULS audit repo](uls-audit-repo.md) — local clone path, access via terminal git sign-in, how it relates to the local forensic report
+- [No team names in reports](no-team-names-in-reports.md) — never name MegaMediaX/Marven or romeo2482 in any ULS report or deliverable
+- [Hermes WhatsApp assistant](hermes-whatsapp-assistant.md) — install paths, allowlist, lockdown, start-from-terminal quirk
+- [No AI mentions](no-ai-mentions.md) — never mention AI/Claude/Codex/agents in reports, commits or PRs; no AI attribution lines

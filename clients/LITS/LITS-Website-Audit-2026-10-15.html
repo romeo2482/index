@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LITS Website Audit</title>
+<style>
+:root{--bg:#fff;--fg:#1b1f24;--muted:#5b6470;--line:#e3e6ea;--card:#f7f8fa;--crit:#b42318;--high:#c4520a;--med:#a37b00;--low:#2e6f40;--accent:#1d3d6e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--fg:#e8eaed;--muted:#9aa3ad;--line:#2a2f36;--card:#1a1e23;--crit:#ff6b5e;--high:#ff9a4d;--med:#e3c04d;--low:#6fcf8a;--accent:#8fb4ff}}
+:root[data-theme="dark"]{--bg:#121417;--fg:#e8eaed;--muted:#9aa3ad;--line:#2a2f36;--card:#1a1e23;--crit:#ff6b5e;--high:#ff9a4d;--med:#e3c04d;--low:#6fcf8a;--accent:#8fb4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:1.9rem;margin:0 0 4px}
+h2{font-size:1.3rem;margin:40px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:1.02rem;margin:20px 0 6px}
+.sub{color:var(--muted);margin:0 0 24px}
+.alert{border:2px solid var(--crit);border-radius:10px;padding:16px 18px;background:color-mix(in srgb,var(--crit) 8%,var(--bg))}
+.alert strong{color:var(--crit)}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0}
+.score{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.score b{display:block;font-size:1.4rem}
+.score span{color:var(--muted);font-size:.9rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:4px;color:#fff;vertical-align:middle;margin-right:6px}
+.crit{background:var(--crit)}.high{background:var(--high)}.med{background:var(--med)}.low{background:var(--low)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:#111}}
+:root[data-theme="dark"] .tag{color:#111}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.item p{margin:6px 0}
+.fix{color:var(--muted)}
+.fix::before{content:"Fix: ";font-weight:600;color:var(--fg)}
+code{font:.88em ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);padding:1px 5px;border-radius:4px;word-break:break-all}
+ol li,ul li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>LITS Website Audit</h1>
+<p class="sub">lebaneseitsyndicate.com · audited 15 October 2026 · WordPress 7.1.3 + Elementor 4.2.4 + Yoast SEO 28.4 on Hostinger</p>
+
+<div class="alert">
+<p><strong>The site is compromised.</strong> There are <b>1,571 published posts</b>, and every one except the 2 legitimate ones ("Hello world!" and "Welcome to the LITS News Page") is casino or gambling spam. All of the spam was published on <b>16 August 2026</b>. Examples include "Crypto Online Casino Sites" and "Best No Kyc Casino No Deposit Bonus". Yoast has put them in the sitemap, so Google is being told to index them.</p>
+<p>The spam was written <b>straight into the database</b>, not through WordPress:</p>
+<ul>
+<li>It is credited to author ID <code>1201</code>, which doesn't exist (the only real account is <code>webadmin</code>, ID 1).</li>
+<li>Its modified date is the impossible <code>-0001-11-30</code>.</li>
+</ul>
+<p>That points to an attacker with database or file-level access, possibly through a backdoor. <code>robots.txt</code> has also been changed: it advertises a non-Yoast sitemap (<code>/?feed=xmlsitemap01</code>), which is a common SEO-spam signature.</p>
+<p><b>Do this before anything else in this report.</b> For a syndicate's official site this is the reputational risk to deal with first, because search results may already show LITS next to casino content.</p>
+</div>
+
+<div class="scores">
+<div class="score"><b style="color:var(--crit)">Critical</b><span>Security / integrity</span></div>
+<div class="score"><b style="color:var(--crit)">Poor</b><span>SEO fundamentals</span></div>
+<div class="score"><b style="color:var(--high)">Weak</b><span>Privacy &amp; legal</span></div>
+<div class="score"><b style="color:var(--high)">Weak</b><span>Performance</span></div>
+<div class="score"><b style="color:var(--med)">Fair</b><span>Accessibility</span></div>
+<div class="score"><b style="color:var(--med)">Fair</b><span>Content &amp; UX</span></div>
+</div>
+
+<h2>1. Security</h2>
+
+<div class="item"><p><span class="tag crit">CRITICAL</span><b>Database injection: 1,569 casino spam posts</b></p>
+<p>Evidence is above. The spam links internally to other spam posts with <code>http://lebaneseitsyndicate.com/?p=…</code> URLs.</p>
+<p class="fix">Treat this as a full incident, not a cleanup:</p>
+<ol>
+<li>Take a backup for forensics.</li>
+<li>Ask Hostinger for access logs from about 10–16 August 2026.</li>
+<li>Delete every post where <code>post_author = 1201</code>.</li>
+<li>Look in <code>wp_users</code> and <code>wp_usermeta</code> for hidden admins.</li>
+<li>Scan <code>wp-content</code> for PHP files that shouldn't be there, especially inside <code>uploads/</code>, and for modified core files (<code>wp core verify-checksums</code>).</li>
+<li>Reinstall core and every plugin from clean sources.</li>
+<li>Rotate all credentials: the WP admin, the database password, hosting/cPanel, FTP/SFTP and the salts in <code>wp-config.php</code>.</li>
+<li>Restore a clean <code>robots.txt</code>.</li>
+<li>In Google Search Console, use Removals for <code>/2026/08/*</code> and check the Security Issues report.</li>
+</ol></div>
+
+<div class="item"><p><span class="tag high">HIGH</span><b>Admin username is public</b></p>
+<p><code>/wp-json/wp/v2/users</code> and <code>/?author=1</code> both expose the login name <code>webadmin</code>. The author archive is also indexable.</p>
+<p class="fix">Turn off user enumeration (a security plugin can do it, or a filter on <code>rest_endpoints</code>), noindex the author archives in Yoast, and set a display name that differs from the login.</p></div>
+
+<div class="item"><p><span class="tag high">HIGH</span><b>No security headers</b></p>
+<p>Responses carry no HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy or Permissions-Policy headers. <code>X-Pingback</code> still advertises <code>xmlrpc.php</code>, even though that file returns 403.</p>
+<p class="fix">Add the headers in <code>.htaccess</code> or through the Hostinger panel. Start with HSTS, <code>X-Content-Type-Options: nosniff</code>, <code>frame-ancestors 'self'</code> and <code>Referrer-Policy: strict-origin-when-cross-origin</code>, then remove the pingback header.</p></div>
+
+<div class="item"><p><span class="tag med">MEDIUM</span><b>Version and software disclosure</b></p>
+<p><code>/readme.html</code> is reachable, the <code>generator</code> meta tag shows the WordPress version, and plugin versions are visible in asset URLs.</p>
+<p class="fix">Delete <code>readme.html</code> and remove the generator tag.</p></div>
+
+<div class="item"><p><span class="tag med">MEDIUM</span><b>The login page is open</b></p>
+<p><code>/wp-login.php</code> is public. Loginizer appears to be installed, which provides some protection.</p>
+<p class="fix">Enforce 2FA on every admin account, rate-limit logins, and consider a custom login URL. Whatever caused the breach, assume the admin password is compromised.</p></div>
+
+<div class="item"><p><span class="tag med">MEDIUM</span><b>Forms have no spam protection</b></p>
+<p>Neither the Register form nor the Contact form uses a CAPTCHA, Turnstile or honeypot.</p>
+<p class="fix">Add Cloudflare Turnstile or a honeypot field.</p></div>
+
+<div class="item"><p><span class="tag low">LOW</span><b>Email authentication is weak</b></p>
+<ul>
+<li>DMARC is <code>p=none</code> on both domains.</li>
+<li>The SPF record on <code>.org</code> appears to end in <code>-al</code> rather than <code>-all</code>. A typo there would make SPF fail. Please check it.</li>
+<li>The SPF record on <code>.com</code> uses <code>~all</code>.</li>
+</ul>
+<p class="fix">Fix SPF, add DKIM, then move DMARC to <code>p=quarantine</code>.</p></div>
+
+<h2>2. SEO</h2>
+
+<div class="item"><p><span class="tag crit">CRITICAL</span><b>No <code>&lt;title&gt;</code> tag on any page</b></p>
+<p>The homepage, About, Academy, Benefits, Careers, Directory, Contact, Register and Bylaws pages all have no title at all. Browser tabs are blank, and Google has to make one up. Yoast generates titles (they appear in the REST output) but they never reach the page. That almost always means the active theme doesn't declare <code>add_theme_support('title-tag')</code>.</p>
+<p class="fix">Add <code>add_theme_support('title-tag');</code> to the theme's <code>functions.php</code>, preferably in a child theme. Alternatively, switch to Hello Elementor, which supports it.</p></div>
+
+<div class="item"><p><span class="tag high">HIGH</span><b>No meta descriptions</b></p>
+<p>None of the pages has one. The homepage's <code>og:description</code> is the English and Arabic text run together.</p>
+<p class="fix">Write a description of about 150 characters for each page in Yoast.</p></div>
+
+<div class="item"><p><span class="tag high">HIGH</span><b>Sitemap and robots.txt</b></p>
+<ul>
+<li>The sitemap index lists child sitemaps on <code>http://</code> URLs.</li>
+<li>It includes the 1,569 spam posts.</li>
+<li>It includes <code>/sample-page/</code>, internal template types (<code>tahefobu_header</code>, <code>elementor-hf</code>) and author archives.</li>
+<li><code>robots.txt</code> points to a sitemap that returns 404.</li>
+</ul>
+<p class="fix">After the cleanup:</p>
+<ul>
+<li>Set the WordPress Site URL to <code>https://</code>.</li>
+<li>In Yoast, exclude Elementor template types and the author archives.</li>
+<li>Delete the Sample Page and the "Hello world!" post.</li>
+<li>Point <code>robots.txt</code> at <code>https://lebaneseitsyndicate.com/sitemap_index.xml</code>.</li>
+<li>Resubmit the sitemap in Search Console.</li>
+</ul></div>
+
+<div class="item"><p><span class="tag high">HIGH</span><b>A bot challenge blocks non-browser clients</b></p>
+<p>Plain HTTP clients get a Hostinger "One moment, please…" interstitial instead of the page. That applies to <code>robots.txt</code> and the sitemaps too. Some social-preview bots (WhatsApp, LinkedIn, Facebook) and SEO tools may see only this page.</p>
+<p class="fix">In hPanel, set the bot-protection level to allow verified crawlers, and confirm with Search Console's URL Inspection tool.</p></div>
+
+<div class="item"><p><span class="tag med">MEDIUM</span><b>Bilingual structure</b></p>
+<p>English and Arabic are mixed inside the same headings and paragraphs, so the H1 reads "…IT Professionalsالنقابة الرسمية…". The Arabic text has no <code>lang="ar"</code> or <code>dir="rtl"</code>, and there are no <code>hreflang</code> tags. Search engines and screen readers treat the whole page as English.</p>
+<p class="fix">The better option is separate <code>/ar/</code> pages (via WPML or Polylang) with <code>hreflang</code> tags. The quick fix is to wrap the Arabic in <code>&lt;span lang="ar" dir="rtl"&gt;</code> and put it on its own line.</p></div>
+
+<div class="item"><p><span class="tag low">LOW</span><b>Smaller SEO points</b></p>
+<ul>
+<li>There's no favicon (no <code>&lt;link rel="icon"&gt;</code>). Set a Site Icon.</li>
+<li>The <code>og:image</code> is a 400×300 logo. A 1200×630 share image would work better.</li>
+<li>The Organization schema has no <code>sameAs</code> links (Facebook, LinkedIn), address or phone.</li>
+<li>The site name in the schema is fine.</li>
+</ul></div>
+
+<h2>3. Privacy &amp; legal</h2>
+
+<div class="item"><p><span class="tag high">HIGH</span><b>The Privacy Policy link returns 404</b></p>
+<p>The footer links to <code>/privacy-policy/</code>, which doesn't exist. Meanwhile the site:</p>
+<ul>
+<li>runs a cookie banner that links to a policy;</li>
+<li>collects <b>national ID or passport numbers</b>, phone numbers and LinkedIn profiles on <code>/register/</code>;</li>
+<li>runs a contact form.</li>
+</ul>
+<p class="fix">Publish a privacy policy that covers what is collected, why, how long it's kept, who can see it, and how to request deletion. It is needed under Lebanon's Law 81/2018 and under GDPR for applicants in the EU.</p></div>
+
+<div class="item"><p><span class="tag high">HIGH</span><b>National ID is collected at application time</b></p>
+<p>The field says it's "required for certificate issuance", which only happens after approval.</p>
+<p class="fix">Ask for the ID after a member is approved, through a secure channel. Make sure applications are stored encrypted and that only authorized staff can open them.</p></div>
+
+<div class="item"><p><span class="tag med">MEDIUM</span><b>Cookie banner</b></p>
+<p>Two consent plugins load: CookieAdmin and CookieAdmin Pro. On mobile, the banner covers about 40% of the first screen. Its text mentions "personalized content" and "analyze traffic", but I found no analytics on the site.</p>
+<p class="fix">Keep one plugin, make the banner compact, and make the text match what the site actually does.</p></div>
+
+<div class="item"><p><span class="tag med">MEDIUM</span><b>The contact form may not send anything</b></p>
+<p><code>#litsContactForm</code> has no <code>action</code> and no <code>method</code>. If the JavaScript handler fails, the browser would put the visitor's name, email, phone and message <b>into the URL</b> as a GET request.</p>
+<p class="fix">Send a test message, set <code>method="post"</code>, and use a proper handler such as WPForms or Fluent Forms with email notifications.</p></div>
+
+<h2>4. Performance</h2>
+<div class="item">
+<div class="wrap"><table>
+<tr><th>Metric (home, one desktop run)</th><th>Value</th><th>Target</th></tr>
+<tr><td>Server response (TTFB)</td><td>≈2.1 s</td><td>&lt;0.8 s</td></tr>
+<tr><td>DOMContentLoaded</td><td>≈7.5 s</td><td>&lt;2.5 s</td></tr>
+<tr><td>Full load</td><td>≈9.2 s</td><td>&lt;3 s</td></tr>
+<tr><td>Requests / transfer</td><td>49 / ≈230 KB</td><td>fine</td></tr>
+<tr><td>Cache-Control on HTML</td><td><code>max-age=0</code>, no page cache</td><td>cached</td></tr>
+</table></div>
+<p><span class="tag high">HIGH</span><b>No page caching.</b> The 2-second server time is the main bottleneck.</p>
+<p class="fix">Enable LiteSpeed Cache (built into Hostinger) or Hostinger's object and page cache, and add a CDN.</p>
+<p><span class="tag med">MEDIUM</span><b>Heavy fonts and icons.</b> The site requests Roboto and Roboto Slab in all 18 weights each, plus three Font Awesome stylesheets and jQuery Migrate. The <b>fonts don't even render</b>: the computed font is Times New Roman, which is why the site looks unstyled and serif.</p>
+<p class="fix">Choose one font family in two or three weights and set it in Elementor's Global Fonts (or self-host it). Turn on Elementor's Performance options: optimized assets, inline font icons and lazy-loaded backgrounds.</p>
+<p><span class="tag med">MEDIUM</span><b>Mixed content.</b> <code>base-desktop.css</code> and <code>base-mobile.css</code> load over <code>http://</code>.</p>
+<p class="fix">Set the Site URL to HTTPS, then use Elementor → Tools → Replace URL and Regenerate CSS.</p>
+<p><span class="tag low">LOW</span><b>Emoji images.</b> Icons are emoji rendered as about 15 images from <code>s.w.org</code>.</p>
+<p class="fix">Disable <code>wp-emoji</code> and use SVG icons or native emoji.</p>
+</div>
+
+<h2>5. Accessibility</h2>
+<div class="item"><p><span class="tag high">HIGH</span><b>Form labels aren't linked to their fields</b></p>
+<p>On both Register (15 fields) and Contact, the <code>&lt;label&gt;</code> tags have no <code>for</code>/<code>id</code> pairing. Screen readers announce the fields without a name.</p>
+<p class="fix">Add <code>for="…"</code> to each label and a matching <code>id</code> to each input.</p></div>
+<div class="item"><p><span class="tag med">MEDIUM</span><b>Fake links</b></p>
+<p>In the footer, "Beirut, Lebanon", "Mon–Fri 9AM–5PM" and "Decree 1/189-2018" are written as <code>&lt;a href="#"&gt;</code>. Clicking them jumps to the top of the page.</p>
+<p class="fix">Remove the links in the Icon List widget. Link the address to Google Maps if that's useful.</p></div>
+<div class="item"><p><span class="tag med">MEDIUM</span><b>Small tap targets and language markup</b></p>
+<p>The "Explore →", "See Benefits →" links and the footer links are under 24px tall on mobile. The Arabic text has no language markup (see the SEO section).</p></div>
+<div class="item"><p><span class="tag low">LOW</span><b>Already in place</b></p>
+<p>There's a skip link, a single H1 per page, a logical H2/H3 order, a logo with alt text, no horizontal scrolling on mobile, and a 404 page that returns a real 404 status.</p></div>
+
+<h2>6. Content &amp; UX</h2>
+<div class="item"><p><span class="tag high">HIGH</span><b>No main navigation</b></p>
+<p>The header has only the logo and "Join Now", on both desktop and mobile, and there's no hamburger menu. You can reach About only through "Learn More", and it isn't in the footer menu either.</p>
+<p class="fix">Add a nav menu to the header (Home, About, Academy, Benefits, Careers, Directory, Contact) with a mobile toggle.</p></div>
+<div class="item"><p><span class="tag high">HIGH</span><b>Contact details don't match</b></p>
+<ul>
+<li><b>Phone:</b> the homepage shows <code>+961 9 910028</code>, but the footer and the Contact and Bylaws pages show <code>+961 3 473 924</code>.</li>
+<li><b>Email:</b> the site uses <code>info@lebaneseitsyndicate.<b>org</b></code> on a <b>.com</b> site. Mail does work for .org, which has an MX record, but the brand is split across two domains.</li>
+</ul>
+<p class="fix">Choose one phone number and one domain. If .org is the main domain (the TLS certificate is issued to <code>www.lebaneseitsyndicate.org</code>), redirect one domain to the other with a 301.</p></div>
+<div class="item"><p><span class="tag high">HIGH</span><b>Claims that contradict the page</b></p>
+<ul>
+<li>Careers says "45+ Open Positions" and "200+ Hiring Companies", and then "No job listings at the moment".</li>
+<li>Directory says "Reach 500+ IT professionals", and then "No companies listed yet".</li>
+</ul>
+<p>For a professional body, this damages credibility.</p>
+<p class="fix">Remove the numbers until there is real data behind them, or seed the boards with real listings.</p></div>
+<div class="item"><p><span class="tag med">MEDIUM</span><b>Out-of-date items</b></p>
+<ul>
+<li>The page says "Board of Directors <b>2022–2026</b>". Update it after the elections or add a note that the board is in office until the new board takes over.</li>
+<li>"Hello world!" and Sample Page are still published.</li>
+<li>The News page has one placeholder post.</li>
+</ul></div>
+<div class="item"><p><span class="tag med">MEDIUM</span><b>Visual polish</b></p>
+<ul>
+<li>The fallback serif font, explained under Performance.</li>
+<li>The header shows a 🖥️ emoji next to "LITS" instead of the actual logo.</li>
+<li>The Arabic arrows read "استكشف ←", which is correct for RTL, but the line sits in LTR context.</li>
+<li>The footer shows "Powered by CookieAdmin" with a UTM-tagged link.</li>
+</ul></div>
+
+<h2>Priority action plan</h2>
+<ol>
+<li><b>Today:</b> handle the incident. Clean out the spam, find how the attacker got in, rotate every credential, harden the site, and request removals in Search Console.</li>
+<li><b>This week:</b> fix the missing titles (<code>title-tag</code> support), publish the Privacy Policy, fix the form labels and the contact-form handler, add a header nav, and settle on one phone number and email.</li>
+<li><b>Next two weeks:</b> turn on caching and a CDN, fix the fonts and mixed content, clean the sitemap and robots.txt, add meta descriptions, add security headers and block user enumeration.</li>
+<li><b>Next month:</b> move to proper bilingual pages (EN/AR with <code>hreflang</code>), replace the inflated stats with real content, update the board, and fix SPF, DKIM and DMARC.</li>
+</ol>
+
+<p class="sub" style="margin-top:32px">Method: I loaded the site in a real browser and checked the rendered DOM, network timings, the REST API, the sitemaps, DNS and TLS. I did not log in or change anything. The performance figures come from a single run and are indicative only.</p>
+</main>
+</body>
+</html>

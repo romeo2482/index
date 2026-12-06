@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Georges Khoueiry — Portfolio</title>
+<meta name="description" content="Georges J. Ghostine El Khoueiry — President of the Lebanese IT Syndicate, Co-founder of LEBTECH, CEO of GPS Group.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #14213d;
+    --ink-soft: #3d4a66;
+    --muted: #6b7489;
+    --line: #e3ddd0;
+    --accent: #1f7a4d;       /* cedar green */
+    --accent-soft: #e5f1ea;
+    --gold: #b0892f;
+    --sidebar: #14213d;
+    --sidebar-ink: #eef1f7;
+    --sidebar-muted: #a9b3c9;
+    --shadow: 0 24px 60px -30px rgba(20, 33, 61, .35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1322; --paper: #141b2d; --ink: #eef1f7; --ink-soft: #c5cbe0; --muted: #8e97b0;
+      --line: #263049; --accent: #4fbf87; --accent-soft: #17302a; --gold: #d6b25a;
+      --sidebar: #0a0f1c; --sidebar-ink: #eef1f7; --sidebar-muted: #8e97b0;
+      --shadow: 0 24px 60px -30px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1322; --paper: #141b2d; --ink: #eef1f7; --ink-soft: #c5cbe0; --muted: #8e97b0;
+    --line: #263049; --accent: #4fbf87; --accent-soft: #17302a; --gold: #d6b25a;
+    --sidebar: #0a0f1c; --sidebar-ink: #eef1f7; --sidebar-muted: #8e97b0;
+    --shadow: 0 24px 60px -30px rgba(0,0,0,.7);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 16px 64px;
+  }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; margin: 0; letter-spacing: -.01em; }
+
+  .toolbar {
+    max-width: 1080px; margin: 0 auto 16px; display: flex; justify-content: flex-end; gap: 8px;
+  }
+  .btn {
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    font: 500 13px Inter, sans-serif; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .sheet {
+    max-width: 1080px; margin: 0 auto; background: var(--paper);
+    border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+    display: grid; grid-template-columns: 330px 1fr;
+  }
+
+  /* ---------- Sidebar ---------- */
+  aside {
+    background: var(--sidebar); color: var(--sidebar-ink);
+    padding: 44px 32px; position: relative;
+  }
+  aside::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 6px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+  }
+  .monogram {
+    width: 112px; height: 112px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 30% 30%, #2a3a63, #0f1830);
+    border: 2px solid rgba(255,255,255,.12);
+    outline: 2px solid var(--gold); outline-offset: 5px;
+    font: 600 40px Fraunces, serif; color: #fff; letter-spacing: .02em;
+    margin-bottom: 28px;
+  }
+  .side-block { margin-top: 30px; }
+  .side-label {
+    font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .contact a, .contact div {
+    display: flex; gap: 10px; align-items: flex-start; text-decoration: none;
+    color: var(--sidebar-ink); font-size: 13.5px; padding: 6px 0; word-break: break-word;
+  }
+  .contact a:hover { color: var(--gold); }
+  .contact svg { flex: none; width: 16px; height: 16px; margin-top: 3px; opacity: .8; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 12px; padding: 5px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+    color: var(--sidebar-ink);
+  }
+  .side-list { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+  .side-list li { padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,.12); }
+  .side-list li:last-child { border-bottom: 0; }
+  .side-list small { display: block; color: var(--sidebar-muted); font-size: 12px; }
+
+  .arabic {
+    font-family: "Noto Kufi Arabic", sans-serif; direction: rtl; text-align: right;
+    font-size: 14px; color: var(--sidebar-ink); line-height: 1.9;
+  }
+  .arabic small { display: block; color: var(--sidebar-muted); font-size: 12px; }
+
+  /* ---------- Main ---------- */
+  main { padding: 48px 52px 52px; min-width: 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--accent); }
+  h1 { font-size: clamp(34px, 5vw, 50px); line-height: 1.05; margin: 14px 0 6px; font-weight: 700; }
+  h1 .middle { color: var(--muted); font-weight: 400; }
+  .headline { font-size: 17px; color: var(--ink-soft); margin: 0 0 22px; }
+  .summary { color: var(--ink-soft); max-width: 62ch; margin: 0; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 32px 0 8px;
+  }
+  .stat {
+    border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px;
+    background: linear-gradient(180deg, var(--paper), var(--bg));
+  }
+  .stat b { display: block; font: 700 26px Fraunces, serif; color: var(--accent); line-height: 1.1; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+
+  section { margin-top: 40px; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
+  .section-head h2 { font-size: 22px; font-weight: 600; white-space: nowrap; }
+  .section-head .rule { flex: 1; height: 1px; background: var(--line); }
+
+  /* timeline */
+  .timeline { position: relative; padding-left: 26px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(var(--accent), var(--line));
+  }
+  .role { position: relative; padding-bottom: 26px; }
+  .role:last-child { padding-bottom: 0; }
+  .role::before {
+    content: ""; position: absolute; left: -26px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--paper); border: 3px solid var(--accent);
+  }
+  .role-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .role h3 { font-size: 18px; font-weight: 600; }
+  .org { color: var(--accent); font-weight: 600; font-size: 14px; }
+  .when {
+    font-size: 12px; font-weight: 600; color: var(--muted); background: var(--bg);
+    border: 1px solid var(--line); padding: 3px 10px; border-radius: 999px; height: fit-content;
+    white-space: nowrap;
+  }
+  .role ul { margin: 10px 0 0; padding-left: 18px; color: var(--ink-soft); }
+  .role li { margin: 4px 0; }
+  .role li::marker { color: var(--gold); }
+
+  /* cards */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .card {
+    border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; background: var(--paper);
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .card .tag {
+    display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 6px; margin-bottom: 10px;
+  }
+  .card h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 6px; }
+  .card p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+  /* agenda */
+  .agenda { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .pillar { padding: 16px; border-radius: 12px; background: var(--bg); border-left: 3px solid var(--gold); }
+  .pillar b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .pillar span { font-size: 13px; color: var(--ink-soft); }
+
+  blockquote {
+    margin: 0; padding: 22px 26px; border-radius: 14px; background: var(--accent-soft);
+    font: italic 400 18px/1.5 Fraunces, serif; color: var(--ink);
+    position: relative;
+  }
+  blockquote cite { display: block; margin-top: 10px; font: 500 12.5px Inter, sans-serif; font-style: normal; color: var(--muted); }
+
+  /* milestones */
+  .milestones { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .milestones li {
+    display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 10px 0;
+    border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-soft);
+  }
+  .milestones li:last-child { border-bottom: 0; }
+  .milestones time { font: 600 14px Fraunces, serif; color: var(--accent); white-space: nowrap; }
+  @media (max-width: 600px) { .milestones li { grid-template-columns: 1fr; gap: 2px; } }
+
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .sheet { grid-template-columns: 1fr; }
+    aside { padding: 36px 24px; }
+    main { padding: 36px 24px 40px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .agenda { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    body { padding: 16px 0 40px; }
+    .sheet { border-radius: 0; }
+    .toolbar { padding: 0 16px; }
+    .cards { grid-template-columns: 1fr; }
+    aside, main { padding-left: 16px; padding-right: 16px; }
+  }
+
+  /* ---------- Print (A4 CV) ---------- */
+  @media print {
+    @page { size: A4; margin: 0; }
+    :root { --bg: #f4f1ea; --paper: #fff; }
+    body { background: #fff; padding: 0; font-size: 11.5px; }
+    .toolbar { display: none; }
+    .sheet { box-shadow: none; border-radius: 0; max-width: none; grid-template-columns: 250px 1fr; }
+    aside, .stat, .card, .pillar, blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    main { padding: 32px 34px; }
+    aside { padding: 32px 22px; }
+    section { margin-top: 24px; break-inside: avoid; }
+    .card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="btn" id="themeBtn" type="button" aria-label="Toggle colour theme">◐ Theme</button>
+  <button class="btn" type="button" onclick="window.print()">⤓ Save as PDF</button>
+</div>
+
+<div class="sheet">
+  <!-- ================= SIDEBAR ================= -->
+  <aside>
+    <div class="monogram" aria-hidden="true">GK</div>
+
+    <div class="arabic">
+      جورج الخويري
+      <small>نقيب المعلوماتية والتكنولوجيا في لبنان</small>
+    </div>
+
+    <div class="side-block contact">
+      <div class="side-label">Contact</div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Keserwan District, Lebanon
+      </div>
+      <a href="https://www.linkedin.com/in/georges-khoueiry/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>
+        linkedin.com/in/georges-khoueiry
+      </a>
+      <a href="https://www.lebaneseitsyndicate.org/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        lebaneseitsyndicate.org
+      </a>
+      <a href="https://www.leb-tech.com/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        leb-tech.com
+      </a>
+    </div>
+
+    <div class="side-block">
+      <div class="side-label">Core Expertise</div>
+      <div class="chips">
+        <span class="chip">ICT Sector Leadership</span>
+        <span class="chip">Digital Transformation</span>
+        <span class="chip">Public Policy &amp; Advocacy</span>
+        <span class="chip">Cybersecurity Awareness</span>
+        <span class="chip">Event &amp; Ecosystem Building</span>
+        <span class="chip">Startups &amp; Innovation</span>
+        <span class="chip">Executive Management</span>
+        <span class="chip">Public–Private Partnerships</span>
+      </div>
+    </div>
+
+    <div class="side-block">
+      <div class="side-label">Education</div>
+      <ul class="side-list">
+        <li>Notre Dame University – Louaize (NDU)<small>Lebanon</small></li>
+      </ul>
+    </div>
+
+    <div class="side-block">
+      <div class="side-label">Affiliations</div>
+      <ul class="side-list">
+        <li>Lebanese IT Syndicate<small>Founding Member &amp; President</small></li>
+        <li>LEBTECH<small>Co-founder · Advisory Board 2025</small></li>
+        <li>L.A.D.I.T<small>Founder</small></li>
+        <li>Cyprus Lebanon IT Hub (CLITH)<small>Founding Member · 2021</small></li>
+        <li>Lebanese Presidential Digital Initiative<small>Coordinator</small></li>
+      </ul>
+    </div>
+
+    <div class="side-block">
+      <div class="side-label">Languages</div>
+      <div class="chips">
+        <span class="chip">Arabic</span>
+        <span class="chip">English</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+    <span class="eyebrow">Portfolio · Curriculum Vitae</span>
+    <h1>Georges J. <span class="middle">Ghostine</span> El&nbsp;Khoueiry</h1>
+    <p class="headline">President of the Lebanese IT Syndicate &nbsp;·&nbsp; Co-founder of LEBTECH &nbsp;·&nbsp; CEO, GPS Group</p>
+    <p class="summary">
+      Technology leader and institution builder at the centre of Lebanon's ICT sector. As founding member and
+      President of the Lebanese IT Syndicate, Georges works to organise and legally recognise the IT profession,
+      represent its members before the State, and push national digital transformation forward. As co-founder of
+      LEBTECH, he helped grow a single 2018 launch event into Lebanon's flagship multi-day technology summit,
+      connecting business leaders, startups, government and the Lebanese diaspora.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><b>2018</b><span>Syndicate licensed by Decree 1/189 &amp; LEBTECH born</span></div>
+      <div class="stat"><b>6</b><span>LEBTECH editions organised</span></div>
+      <div class="stat"><b>12,000+</b><span>LEBTECH attendees across editions</span></div>
+      <div class="stat"><b>50+</b><span>Countries reached by LEBTECH</span></div>
+    </div>
+
+    <!-- Experience -->
+    <section>
+      <div class="section-head"><h2>Leadership &amp; Experience</h2><span class="rule"></span></div>
+      <div class="timeline">
+
+        <div class="role">
+          <div class="role-top">
+            <div><h3>President of the Board · Founding Member</h3><div class="org">Lebanese IT Syndicate (نقابة المعلوماتية والتكنولوجيا في لبنان)</div></div>
+            <span class="when">2018 — Present</span>
+          </div>
+          <ul>
+            <li>Founding member of the body representing Lebanon's IT community and ICT sector, licensed by the Ministry of Labour (Decree 1/189, 2018); its mission is to help legalise the IT profession and build national technology capacity.</li>
+            <li>Led the official launch at the Casino du Liban theatre (March 2019) under the patronage of President Michel Aoun, represented by Minister of State for IT Adel Afiouni.</li>
+            <li>Set up the Syndicate's Board of Trustees (Sept 2019), whose members included sitting MPs, academics and sector leaders.</li>
+            <li>Rolled out member services: a mutual fund (operating since Sept 2019), health and social insurance, free legal consultations and a national employment campaign.</li>
+            <li>Signed e-waste agreements with the Press Club, EcoServ and the Ministry of Environment.</li>
+            <li>Heads the new executive council elected in mid-2022 for the 2022–2026 term; presented its action plan to the President of the Republic at Baabda (Sept 2022).</li>
+            <li>Kept the Syndicate politically neutral and offered free IT consultations to all Lebanese public administrations and institutions.</li>
+          </ul>
+        </div>
+
+        <div class="role">
+          <div class="role-top">
+            <div><h3>Co-founder &amp; Advisory Board Member</h3><div class="org">LEBTECH — Lebanon's Technology &amp; Innovation Summit</div></div>
+            <span class="when">2018 — Present</span>
+          </div>
+          <ul>
+            <li>Co-founded LEBTECH in 2018, launched alongside Law 81 on electronic transactions, in cooperation with the Lebanese IT Syndicate.</li>
+            <li>LEBTECH 2025 (June) was held under the patronage of President Joseph Aoun, with panels curated by the Lebanese IT Syndicate, LACPA and the Lebanese Graphic Design Syndicate. Partners included Cisco, Bank of Beirut and Whish.</li>
+            <li>LEBTECH 2026, the 6th edition, partnered with Pegasus Tech Ventures to host Lebanon's first Startup World Cup regional round (global final in San Francisco). Editions in Cyprus and Qatar are planned.</li>
+            <li>Themes span AI &amp; automation, digital transformation, fintech, cybersecurity, green tech, women in tech and future-ready education.</li>
+          </ul>
+        </div>
+
+        <div class="role">
+          <div class="role-top">
+            <div><h3>Chief Executive Officer</h3><div class="org">GPS Group</div></div>
+            <span class="when">Present</span>
+          </div>
+          <ul>
+            <li>Leads the group's executive management and strategy.</li>
+          </ul>
+        </div>
+
+        <div class="role">
+          <div class="role-top">
+            <div><h3>Coordinator</h3><div class="org">Lebanese Presidential Digital Initiative</div></div>
+            <span class="when">Present</span>
+          </div>
+          <ul>
+            <li>Brings the IT sector's perspective to the national digital agenda.</li>
+          </ul>
+        </div>
+
+        <div class="role">
+          <div class="role-top">
+            <div><h3>Founder</h3><div class="org">L.A.D.I.T — Lebanese Association for Developing Information &amp; Technology</div></div>
+            <span class="when">Founder</span>
+          </div>
+          <ul>
+            <li>Established a civil-society platform dedicated to developing Lebanon's information and technology sector.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section>
+      <div class="section-head"><h2>Selected Initiatives</h2><span class="rule"></span></div>
+      <div class="cards">
+        <div class="card">
+          <span class="tag">Digital Government · 2022</span>
+          <h3>Field project for digital transformation</h3>
+          <p>Led the Syndicate's role in a field digital-transformation project in Keserwan–Ftouh, alongside the Office of the Minister of State for Administrative Development (OMSAR) and UNDP.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Policy · 2022</span>
+          <h3>Action plan presented at Baabda Palace</h3>
+          <p>Presented the new council's plan to the President: a sector lobby, curbing tech brain drain, education bills, and better Internet quality and pricing.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Ecosystem · 2018–2026</span>
+          <h3>LEBTECH summit series</h3>
+          <p>Grew a launch event into a regional conference covering startups, panels, workshops and an exhibition, now with international editions.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Public Awareness</span>
+          <h3>Cybersecurity &amp; digital safety</h3>
+          <p>Shares practical guidance on cyber threats, password hygiene and safe social-media use, and engages with professional communities such as PMI Lebanon Chapter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- International -->
+    <section>
+      <div class="section-head"><h2>International Cooperation</h2><span class="rule"></span></div>
+      <div class="cards">
+        <div class="card">
+          <span class="tag">Yemen · May 2021</span>
+          <h3>MoU with the Yemeni ICT Syndicate</h3>
+          <p>Signed on behalf of Lebanon, covering cooperation in informatics, e-services, governance, training and information security, and support for young people.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Cyprus · Sept 2021</span>
+          <h3>Cyprus Lebanon IT Hub</h3>
+          <p>Founding member of CLITH, launched through an MoU to connect the IT communities of both countries for mutual benefit.</p>
+        </div>
+        <div class="card">
+          <span class="tag">India · July 2023</span>
+          <h3>Meeting with India's Ambassador</h3>
+          <p>Received the Indian Ambassador to Lebanon and his trade team at the Syndicate's Jounieh office to discuss an MoU opening the way to joint cooperation.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Cyprus &amp; Qatar · 2026</span>
+          <h3>LEBTECH goes regional</h3>
+          <p>International LEBTECH editions are planned: blockchain and maritime tech in Cyprus, fintech and cloud in Qatar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Milestones -->
+    <section>
+      <div class="section-head"><h2>Career Milestones</h2><span class="rule"></span></div>
+      <ol class="milestones">
+        <li><time>2018</time><span>Lebanese IT Syndicate licensed (Decree 1/189); first LEBTECH, held alongside the launch of Law 81 on electronic transactions.</span></li>
+        <li><time>Mar 2019</time><span>Official launch of the Syndicate at Casino du Liban under presidential patronage.</span></li>
+        <li><time>Sept 2019</time><span>Board of Trustees formed; members' mutual fund starts operating.</span></li>
+        <li><time>Oct 2020</time><span>Speaker at the National EdTech e-Forum organised by PCA Lebanon.</span></li>
+        <li><time>May 2021</time><span>MoU signed with the Yemeni ICT Syndicate.</span></li>
+        <li><time>Sept 2021</time><span>Co-founds the Cyprus Lebanon IT Hub.</span></li>
+        <li><time>2022</time><span>Leads the new executive council (2022–2026); received by President Michel Aoun at Baabda.</span></li>
+        <li><time>Dec 2022</time><span>Digital transformation field project in Keserwan–Ftouh with OMSAR and UNDP.</span></li>
+        <li><time>Nov 2023</time><span>MoU with the Lebanese Graphic Designers Syndicate, a step toward a broader union of professional syndicates; LEBTECH's 4th edition.</span></li>
+        <li><time>June 2025</time><span>LEBTECH 2025 under the patronage of President Joseph Aoun.</span></li>
+        <li><time>2026</time><span>LEBTECH's 6th edition brings Lebanon into the Startup World Cup; he speaks on its panels.</span></li>
+      </ol>
+    </section>
+
+    <!-- Vision -->
+    <section>
+      <div class="section-head"><h2>Vision &amp; Agenda</h2><span class="rule"></span></div>
+      <blockquote>
+        We must distinguish between digital transformation and mere automation.
+        <cite>Paraphrased from his address at the Keserwan–Ftouh digital transformation project, December 2022</cite>
+      </blockquote>
+      <div class="agenda" style="margin-top:14px">
+        <div class="pillar"><b>Recognise the profession</b><span>Legal status, standards and representation for Lebanon's IT professionals.</span></div>
+        <div class="pillar"><b>Keep talent home</b><span>Build international ties and opportunities to slow the tech brain drain.</span></div>
+        <div class="pillar"><b>Digitise the State</b><span>A seat at the table on digital transformation, governance and connectivity.</span></div>
+        <div class="pillar"><b>Stay neutral</b><span>A Syndicate that unites the sector above sectarian and political divides.</span></div>
+        <div class="pillar"><b>Protect members</b><span>Mutual fund, insurance, legal support and job-creation campaigns.</span></div>
+        <div class="pillar"><b>Unite the professions</b><span>Alliances among syndicates moving toward a broader professional union.</span></div>
+      </div>
+    </section>
+
+    <footer>
+      Georges J. Ghostine El Khoueiry · President, Lebanese IT Syndicate · Keserwan, Lebanon
+    </footer>
+  </main>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement, key = "gk-theme";
+    try { var saved = localStorage.getItem(key); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      var cur = root.getAttribute("data-theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      var next = cur === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem(key, next); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

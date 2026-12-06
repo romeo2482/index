@@ -1,0 +1,30 @@
+{
+  "_comment": "Code projects that live in their own GitHub repos. 'path' uses {HOME} for your Windows profile folder. setup-new-laptop clones each one there; sync fast-forwards each one when it has no local changes.",
+  "repos": [
+    {
+      "name": "ULS-AUDIT",
+      "client": "Université La Sagesse",
+      "remote": "https://github.com/MegaMediaX/ULS-AUDIT.git",
+      "path": "{HOME}\\.claude\\ULS Audit\\ULS-AUDIT"
+    },
+    {
+      "name": "LEBTECH2027",
+      "client": "LEBTECH",
+      "remote": "https://github.com/romeo2482/LEBTECH2027.git",
+      "path": "{HOME}\\.claude\\Georges Khoueiry\\lebtech-site"
+    },
+    {
+      "name": "trim",
+      "client": "TRIM Supermarket",
+      "remote": "https://github.com/romeo2482/trim.git",
+      "path": "D:\\Trim_Mobile_App",
+      "fallbackPath": "{HOME}\\Projects\\Trim_Mobile_App"
+    }
+  ],
+  "claudeMemory": [
+    { "key": "C--Users-USER--claude-ULS-Audit",        "path": "{HOME}\\.claude\\ULS Audit" },
+    { "key": "C--Users-USER--claude-Georges-Khoueiry", "path": "{HOME}\\.claude\\Georges Khoueiry" },
+    { "key": "C--Users-USER--claude",                  "path": "{HOME}\\.claude" },
+    { "key": "D--Trim-Mobile-App",                     "path": "D:\\Trim_Mobile_App" }
+  ]
+}

@@ -1,0 +1,12 @@
+# Never upload secrets or bulky/build files
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+.credentials.json
+node_modules/
+dist/
+scripts/sync.log
+# Confidential ULS working files stay local (index only)
+clients/ULS/
