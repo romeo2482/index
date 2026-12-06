@@ -1,6 +1,6 @@
 # One-time setup on a new laptop. Prerequisite: Git for Windows (winget install Git.Git).
 # Usage, in PowerShell:
-#   git clone https://github.com/romeo2482/Workspace.git "$env:USERPROFILE\Workspace"
+#   git clone https://github.com/romeo2482/index.git "$env:USERPROFILE\Workspace"
 #   & "$env:USERPROFILE\Workspace\Setup-New-Laptop.cmd"
 # A GitHub sign-in window opens the first time; sign in once and it is remembered.
 . (Join-Path $PSScriptRoot 'common.ps1')

@@ -23,7 +23,7 @@ Results go to `scripts/sync.log`.
 
 ## New laptop
 1. Install Git: `winget install Git.Git`
-2. Clone this repo: `git clone https://github.com/romeo2482/Workspace.git "$env:USERPROFILE\Workspace"`
+2. Clone this repo: `git clone https://github.com/romeo2482/index.git "$env:USERPROFILE\Workspace"`
 3. Double-click `Setup-New-Laptop.cmd` in that folder. Sign in to GitHub once when asked.
 4. Install the Claude desktop app and sign in: your claude.ai chats and pages are already there.
 
